@@ -28,6 +28,7 @@ docx-copilot populates a DOCX template from one or more source DOCX files, or re
 * [Guarantees and rules](#guarantees-and-rules)
 * [Example](#example)
 * [Troubleshooting](#troubleshooting)
+* [License](#license)
 
 ## How it works
 
@@ -352,3 +353,7 @@ Running the prompt against these two files fills the three overview fields, adds
 | `generate` refuses to publish             | Read the reported errors, fix the mapping or `review.md`, and rerun. The run directory is kept |
 | Output already exists                     | Choose a different `outputDir`, or use revision mode to get numbered `-r<N>` files             |
 | Target cannot be edited                   | The target is blocked (for example a content control). Leave it and note it in `review.md`     |
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
