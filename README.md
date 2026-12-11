@@ -85,10 +85,40 @@ The following directories and files are created at run time:
 * Python 3.11 or later (the setup below uses `python3.12`)
 * Git, because `docxunravel` is installed from a GitHub repository
 * VS Code with GitHub Copilot, so the `DOCX Copilot` agent and `docx-copilot` prompt are available
+* GitHub CLI with `gh skill` support to install the skill
 
 ## Setup
 
-Run once per workspace from the repository root:
+### Install the skill
+
+From your project's Git repository, install the published skill for GitHub Copilot:
+
+```bash
+gh skill install Vinayak-G87/docx-copilot docx-copilot --agent github-copilot --scope project
+```
+
+The command installs the skill under `.agents/skills/docx-copilot/`. It does not install the
+separate custom agent or prompt. The skill includes its own workflow and scripts; it requires
+Python and DocXUnravel, but not a checkout of this repository.
+
+> [!IMPORTANT]
+> Standalone installation requires release `v0.2.0` or later. Release `v0.1.0` contains
+> the original repository-dependent instructions.
+
+Set up the installed skill's dependency from the project root:
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/pip install -r .agents/skills/docx-copilot/scripts/requirements.txt
+```
+
+In Copilot Chat, invoke the installed `docx-copilot` skill and provide paths to your template
+and source documents. You can also ask Copilot to generate or revise a DOCX from those files.
+The `/docx-copilot` prompt described below belongs to this repository's separate prompt file.
+
+### Set up this repository
+
+For the agent and prompt workflow, use a checkout of this repository and run once from its root:
 
 ```bash
 python3.12 -m venv .venv
@@ -107,7 +137,7 @@ ls .venv/bin/docxunravel
 
 ### From Copilot Chat
 
-Run the `docx-copilot` prompt, which hands off to the `DOCX Copilot` agent:
+In this repository's workspace, run the `docx-copilot` prompt, which hands off to the `DOCX Copilot` agent:
 
 ```text
 /docx-copilot template=templates/sample-template.docx sources=sources/sample-source.docx

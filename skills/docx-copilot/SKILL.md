@@ -10,10 +10,6 @@ description: >
 argument-hint: >
   Template DOCX, source DOCX(s), output directory,
   optional revision DOCX
- 
-user-invocable: false
- 
-disable-model-invocation: true
 ---
  
 # Generic DOCX Generation
@@ -63,16 +59,19 @@ sources.json holds the provenance for every value in patch.json. The rendering e
 
 # Tooling
 
-Scripts live in `scripts/` beside this file. They require Python 3.11 or later and the DocXUnravel CLI.
+Scripts live in `scripts/` beside this file. They require Python 3.11 or later and the DocXUnravel CLI. Resolve the skill directory from the location of this `SKILL.md`; do not assume the source repository is present.
 
-Setup, once per workspace:
+Setup, once per workspace. For a project-scoped GitHub Copilot installation, run from the project root:
 
 ```bash
+SKILL_DIR="$PWD/.agents/skills/docx-copilot"
 python3.12 -m venv .venv
-.venv/bin/pip install -r skills/docx-copilot/scripts/requirements.txt
+.venv/bin/pip install -r "$SKILL_DIR/scripts/requirements.txt"
 ```
 
-Run every command with the venv interpreter, for example `.venv/bin/python skills/docx-copilot/scripts/generate.py <command>`. The scripts locate the `docxunravel` CLI beside that interpreter, so activation is unnecessary.
+For other installation locations, including a user-scoped installation or a source checkout, set `SKILL_DIR` to the directory containing this `SKILL.md` instead. Shell variables do not persist across separate shell sessions; set `SKILL_DIR` in each session or use the resolved path directly.
+
+Run every command with the venv interpreter, for example `.venv/bin/python "$SKILL_DIR/scripts/generate.py" <command>`. The scripts locate the `docxunravel` CLI beside that interpreter, so activation is unnecessary.
 
 | Command | Phase | Purpose |
 | --- | --- | --- |
